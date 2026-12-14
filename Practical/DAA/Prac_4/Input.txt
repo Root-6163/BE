@@ -1,0 +1,9 @@
+Enter number of items: 5
+Enter Profit and Weight of each item:
+Item 1 (Profit Weight): 11 2
+Item 2 (Profit Weight): 21 5
+Item 3 (Profit Weight): 31 13
+Item 4 (Profit Weight): 33 10
+Item 5 (Profit Weight): 43 33
+Enter Knapsack Capacity (W): 15
+
