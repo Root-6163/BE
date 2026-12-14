@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.6.0;
+pragma solidity ^0.8.0;
 
 contract banking {
     mapping(address => uint) public user_account;
@@ -29,7 +29,8 @@ contract banking {
         require(amount > 0, "Amount should be more than zero");
         require(user_account[msg.sender] >= amount, "Insufficient Balance");
         user_account[msg.sender] = user_account[msg.sender] - amount;
-        msg.sender.transfer(amount);
+        (bool success, ) = payable(msg.sender).call{value: amount}("");
+require(success, "Withdrawal failed");
         return "Withdrawal Successful";
     }
 
@@ -48,7 +49,8 @@ contract banking {
         require(amount > 0, "Amount should be more than zero");
         require(user_account[msg.sender] >= amount, "Insufficient balance in Bank account");
         user_account[msg.sender] = user_account[msg.sender] - amount;
-        toAddress.transfer(amount);
+        (bool success, ) = payable(toAddress).call{value: amount}("");
+require(success, "Transfer failed");
         return "Transfer Success";
     }
 
